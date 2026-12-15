@@ -1,0 +1,56 @@
+### Pruebas de la API (extensión REST Client de VS Code, o copiar a Postman / Thunder Client)
+@base = http://localhost:8080
+
+### 1. Registrar usuario
+POST {{base}}/register
+Content-Type: application/json
+
+{ "username": "camilda", "password": "secreto123", "nombre": "Camilda Ramos" }
+
+### 2. Login (copie el "token" de la respuesta en @token)
+POST {{base}}/login
+Content-Type: application/json
+
+{ "username": "camilda", "password": "secreto123" }
+
+###
+@token = PEGUE_AQUI_EL_TOKEN
+
+### 3. Listar estudiantes
+GET {{base}}/students
+Authorization: Bearer {{token}}
+
+### 4. Registrar estudiante
+POST {{base}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "codigo": "2021100123",
+  "dni": "71234567",
+  "nombres": "Katherine Medally",
+  "apellidos": "Torres Ambrosio",
+  "correoElectronico": "ktorres@uncp.edu.pe",
+  "carreraProfesional": "Ingeniería de Sistemas"
+}
+
+### 5. Actualizar estudiante
+PUT {{base}}/students/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "codigo": "2021100123",
+  "dni": "71234567",
+  "nombres": "Katherine Medally",
+  "apellidos": "Torres Ambrosio",
+  "correoElectronico": "katherine.torres@uncp.edu.pe",
+  "carreraProfesional": "Ingeniería de Sistemas"
+}
+
+### 6. Eliminar estudiante
+DELETE {{base}}/students/1
+Authorization: Bearer {{token}}
+
+### 7. Sin token -> 401
+GET {{base}}/students
