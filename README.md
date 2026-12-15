@@ -3,10 +3,10 @@
 **Curso:** Desarrollo de Aplicaciones Web (IX semestre), FIS UNCP
 **Modalidad:** programación por pares
 
-| Integrante | Parte |
+| Integrante | Rama |
 |---|---|
-| Ramos Tacza, Camilda | Backend: Spring Boot, JWT, JPA/MySQL, CRUD (`backend/`) |
-| Torres Ambrosio, Katherine Medally | Frontend: React, Axios, LocalStorage, diseño responsive (`frontend/`) |
+| Ramos Tacza, Camilda | RAMOS_TACZA |
+| Torres Ambrosio, Katherine Medally | TORRES_AMBROSIO|
 
 ## Arquitectura
 
@@ -33,33 +33,6 @@ frontend/
     └── components/            EstudianteForm, EstudianteTable, Navbar, Icon
 ```
 
-## Requisitos
-
-- Java 17 o superior, Maven (o IntelliJ IDEA / VS Code con Extension Pack for Java)
-- MySQL 8 (XAMPP sirve: usuario `root`, sin contraseña)
-- Node.js 18 o superior
-
-## Ejecución
-
-### 1. Base de datos
-Encienda MySQL. La base `evalfinal_db` y sus tablas se crean solas al iniciar el backend (`createDatabaseIfNotExist=true`, `ddl-auto=update`).
-Si su usuario `root` tiene contraseña, defínala antes de iniciar: `$env:DB_PASSWORD="su_clave"` (PowerShell).
-
-### 2. Backend
-```bash
-cd backend
-mvn spring-boot:run
-```
-En IntelliJ: abrir la carpeta `backend` y ejecutar `EstudiantesApiApplication`. La API queda en http://localhost:8080.
-
-### 3. Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Abrir http://localhost:5173, crear una cuenta en "Regístrate" y gestionar estudiantes.
-
 ## Endpoints
 
 | Método | Ruta | Protegida | Descripción |
@@ -80,3 +53,23 @@ Sin token o con token inválido, las rutas protegidas responden **401**. Las pru
 - API **stateless** (sin sesiones) y **CORS** habilitado solo para el frontend (`localhost:5173`).
 - Validaciones con Bean Validation: DNI de 8 dígitos, correo válido y campos obligatorios. Código, DNI y correo son únicos (409 si se repiten).
 - En el frontend, el token se guarda en **LocalStorage**; un interceptor de Axios lo envía en cada petición y cierra la sesión si el backend responde 401.
+
+
+### 1. Base de datos
+Script: [`backend/database/evalfinal_db.sql`](backend/database/evalfinal_db.sql). Crea la base `evalfinal_db`, las tablas `usuarios` y `estudiantes`, y los datos de prueba.
+
+- **phpMyAdmin:** Importar, elegir el archivo, Continuar.
+- **Consola:** `mysql -u root -p < backend/database/evalfinal_db.sql`
+
+Si no se ejecuta el script, el backend igual crea la base y las tablas al iniciar (`createDatabaseIfNotExist=true`, `ddl-auto=update`), pero sin datos.
+Si su usuario `root` tiene contraseña: `$env:DB_PASSWORD="su_clave"` (PowerShell) antes de iniciar el backend.
+
+### Usuarios de prueba
+
+| Usuario | Contraseña |
+|---|---|
+| `admin` | `Admin2026` |
+| `camilda` | `Camilda2026` |
+| `katherine` | `Katherine2026` |
+
+También se pueden crear usuarios nuevos desde "Regístrate" en la pantalla de login (`POST /register`).
