@@ -1,0 +1,14 @@
+# Backend (Maven / IDE)
+backend/target/
+*.class
+.idea/
+*.iml
+.vscode/
+
+# Frontend (Node / Vite)
+node_modules/
+frontend/dist/
+
+# Variables de entorno
+.env
+.env.local
